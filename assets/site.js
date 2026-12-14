@@ -8,32 +8,9 @@ const quote = (title) =>
     title.toLowerCase() + '.'
   );
 
-const serviceGrid = document.getElementById('service-grid');
 const gallery = document.getElementById('gallery');
 const filters = document.getElementById('filters');
 const dialog = document.getElementById('viewer');
-
-projects.slice(0, 8).forEach((p) => {
-  const el = document.createElement('article');
-  el.className = 'service-card';
-
-  el.innerHTML = `
-    <img loading="lazy" src="${p.photos[0]}" alt="${p.title}">
-    <div class="card-copy">
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
-      <a href="${quote(p.title)}">Enquire on WhatsApp ↗</a>
-      <button type="button">View gallery →</button>
-    </div>
-  `;
-
-  el.querySelector('button').onclick = () => {
-    render(p.id);
-    document.getElementById('projects').scrollIntoView();
-  };
-
-  serviceGrid.append(el);
-});
 
 const categories = [
   { id: 'categories', title: 'Browse categories' },
