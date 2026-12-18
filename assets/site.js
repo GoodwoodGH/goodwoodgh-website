@@ -43,7 +43,7 @@ function render(id) {
       b.className = 'category-tile';
 
       b.innerHTML = `
-        <img loading="lazy" src="${p.photos[0]}" alt="${p.title}">
+        <img loading="lazy" src="${p.cover || p.photos[0]}" alt="${p.title}">
         <span>${p.title} · Browse photos</span>
       `;
 
